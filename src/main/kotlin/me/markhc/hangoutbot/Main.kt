@@ -11,7 +11,7 @@ import me.markhc.hangoutbot.dataclasses.Configuration
 import me.markhc.hangoutbot.services.MuteService
 import java.awt.Color
 
-@OptIn(KordPreview::class)
+@KordPreview
 suspend fun main(args: Array<String>) {
     val token = args.firstOrNull()
         ?: System.getenv("BOT_TOKEN")
