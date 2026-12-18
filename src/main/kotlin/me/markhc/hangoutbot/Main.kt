@@ -21,7 +21,6 @@ suspend fun main(args: Array<String>) {
         prefix { "/" }
 
         configure {
-            mentionAsPrefix = true
             documentCommands = false
             commandReaction = null
             recommendCommands = false
