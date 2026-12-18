@@ -11,7 +11,6 @@ import me.markhc.hangoutbot.services.MuteService
 import java.awt.Color
 
 @OptIn(KordPreview::class)
-@PrivilegedIntent
 suspend fun main(args: Array<String>) {
     val token = args.firstOrNull()
         ?: System.getenv("BOT_TOKEN")
