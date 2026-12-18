@@ -3,8 +3,6 @@ package me.markhc.hangoutbot
 import dev.kord.common.annotation.KordPreview
 import dev.kord.common.entity.Permission
 import dev.kord.common.entity.Permissions
-import dev.kord.gateway.Intent
-import dev.kord.gateway.Intents
 import me.jakejmattson.discordkt.dsl.bot
 import me.jakejmattson.discordkt.extensions.plus
 import me.markhc.hangoutbot.dataclasses.Configuration
@@ -28,10 +26,6 @@ suspend fun main(args: Array<String>) {
             commandReaction = null
             recommendCommands = false
             theme = Color.CYAN
-            intents = Intents(
-                Intent.Guilds,
-                Intent.GuildMessages
-            )
             defaultPermissions = Permissions(Permission.UseApplicationCommands)
         }
 
