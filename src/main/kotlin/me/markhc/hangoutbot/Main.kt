@@ -29,7 +29,7 @@ suspend fun main(args: Array<String>) {
             commandReaction = null
             recommendCommands = false
             theme = Color.CYAN
-            intents = Intent.GuildMembers + Intent.Guilds + Intent.GuildMessages
+            intents = Intent.Guilds + Intent.GuildMessages
             defaultPermissions = Permissions(Permission.UseApplicationCommands)
         }
 
