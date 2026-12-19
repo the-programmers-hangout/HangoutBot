@@ -3,9 +3,9 @@ version = "4.0.0-RC1"
 description = "A misc feature bot for TheProgrammersHangout"
 
 plugins {
-    kotlin("jvm") version "1.9.10"
-    kotlin("plugin.serialization") version "1.9.10"
-    id("com.github.johnrengelman.shadow") version "7.1.2"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 repositories {
@@ -18,7 +18,7 @@ dependencies {
 
 tasks {
     kotlin {
-        jvmToolchain(11)
+        jvmToolchain(17)
     }
 
     compileKotlin {
@@ -30,7 +30,7 @@ tasks {
         property("description", project.description.toString())
         property("version", version.toString())
         property("url", "https://github.com/the-programmers-hangout/HangoutBot")
-        setOutputFile("src/main/resources/bot.properties")
+        destinationFile = file("src/main/resources/bot.properties")
     }
 
     shadowJar {
