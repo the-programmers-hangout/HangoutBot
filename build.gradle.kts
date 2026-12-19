@@ -17,9 +17,12 @@ dependencies {
 }
 
 tasks {
+    kotlin {
+        jvmToolchain(11)
+    }
+
     compileKotlin {
-        kotlinOptions.jvmTarget = "1.8"
-        dependsOn("writeProperties")
+        doLast("writeProperties") {}
     }
 
     register<WriteProperties>("writeProperties") {
