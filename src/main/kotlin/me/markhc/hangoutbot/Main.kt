@@ -4,7 +4,6 @@ import dev.kord.common.annotation.KordPreview
 import dev.kord.common.entity.Permission
 import dev.kord.common.entity.Permissions
 import me.jakejmattson.discordkt.dsl.bot
-import me.jakejmattson.discordkt.extensions.plus
 import me.markhc.hangoutbot.dataclasses.Configuration
 import me.markhc.hangoutbot.services.MuteService
 import java.awt.Color

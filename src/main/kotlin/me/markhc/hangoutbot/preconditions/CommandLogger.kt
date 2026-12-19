@@ -3,7 +3,7 @@ package me.markhc.hangoutbot.preconditions
 import dev.kord.core.behavior.getChannelOf
 import dev.kord.core.entity.channel.TextChannel
 import me.jakejmattson.discordkt.dsl.precondition
-import me.jakejmattson.discordkt.extensions.sanitiseMentions
+import me.jakejmattson.discordkt.util.sanitiseMentions
 import me.markhc.hangoutbot.dataclasses.Configuration
 
 fun commandLogger(configuration: Configuration) = precondition {

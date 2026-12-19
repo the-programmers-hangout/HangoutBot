@@ -2,15 +2,14 @@ package me.markhc.hangoutbot.commands
 
 import dev.kord.core.entity.channel.TextChannel
 import dev.kord.core.entity.channel.VoiceChannel
-import dev.kord.rest.Image
 import kotlinx.coroutines.flow.count
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.toList
-import kotlinx.datetime.toJavaInstant
 import me.jakejmattson.discordkt.arguments.RoleArg
 import me.jakejmattson.discordkt.arguments.UserArg
 import me.jakejmattson.discordkt.commands.subcommand
-import me.jakejmattson.discordkt.extensions.*
+import me.jakejmattson.discordkt.util.*
+import kotlin.time.toJavaInstant
 
 fun produceInformationCommands() = subcommand("details") {
     sub("server", "Display a message giving basic server information.") {
@@ -23,7 +22,7 @@ fun produceInformationCommands() = subcommand("details") {
 
                 author(guild.getOwner())
                 footer("Guild creation")
-                thumbnail(guild.getIconUrl(Image.Format.PNG) ?: "")
+                thumbnail(guild.icon?.cdnUrl?.toUrl() ?: "")
 
                 field {
                     name = "Count"
@@ -57,9 +56,9 @@ fun produceInformationCommands() = subcommand("details") {
                 addInlineField("Created", TimeStamp.at(user.id.timestamp.toJavaInstant(), TimeStyle.RELATIVE))
 
                 if (member != null) {
-                    addInlineField("Nickname", member.displayName)
+                    addInlineField("Nickname", member.username)
                     addInlineField("Avatar", "[Link](${member.pfpUrl}?size=512)")
-                    addInlineField("Joined", TimeStamp.at(member.joinedAt.toJavaInstant(), TimeStyle.RELATIVE))
+                    addInlineField("Joined", TimeStamp.at(member.joinedAt!!.toJavaInstant(), TimeStyle.RELATIVE))
 
                     addField("Roles", member.roles.toList().joinToString { it.name })
                 }

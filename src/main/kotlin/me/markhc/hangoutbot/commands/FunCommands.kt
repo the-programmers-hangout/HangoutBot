@@ -41,7 +41,7 @@ fun produceFunCommands() = commands("Fun") {
 
     slash("stupid") {
         execute {
-            respond("${this.author.avatar?.url}")
+            respond("${this.author.avatar?.cdnUrl?.toUrl()}")
         }
     }
 
