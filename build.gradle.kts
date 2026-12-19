@@ -5,7 +5,7 @@ description = "A misc feature bot for TheProgrammersHangout"
 plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.serialization") version "2.5.0"
-    id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 repositories {
@@ -36,7 +36,7 @@ tasks {
     shadowJar {
         archiveFileName.set("HangoutBot.jar")
         manifest {
-            attributes("Main-Class" to "me.markhc.hangoutbot.MainKt")
+            attributes["Main-Class"] = "me.markhc.hangoutbot.MainKt"
         }
     }
 }
